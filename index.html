@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #f5f5f5;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* 装饰元素 */
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            border: 3px solid #1a1a1a;
+            border-radius: 50px;
+            padding: 10px 30px;
+            z-index: 1000;
+            box-shadow: 6px 6px 0px #1a1a1a;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: #ffeb3b;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .download-btn {
+            background: #ff6b9d;
+            color: white;
+            padding: 10px 24px;
+            border: 3px solid #1a1a1a;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 4px 4px 0px #1a1a1a;
+        }
+
+        .download-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #1a1a1a;
+        }
+
+        /* 模块通用样式 */
+        section {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            display: inline-block;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title span {
+            background: #ffeb3b;
+            padding: 5px 20px;
+            border: 3px solid #1a1a1a;
+            display: inline-block;
+            transform: rotate(-2deg);
+            box-shadow: 4px 4px 0px #1a1a1a;
+        }
+
+        /* 贴纸样式 */
+        .sticker {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            margin: 5px;
+            transform: rotate(var(--rotate, 0deg));
+        }
+
+        .sticker-pink { background: #ff6b9d; color: white; }
+        .sticker-yellow { background: #ffeb3b; }
+        .sticker-blue { background: #4ecdc4; color: white; }
+        .sticker-green { background: #95e879; }
+        .sticker-purple { background: #a855f7; color: white; }
+
+        /* HOME 模块 */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 150px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 .highlight {
+            background: #4ecdc4;
+            padding: 0 15px;
+            display: inline-block;
+            border: 3px solid #1a1a1a;
+            transform: rotate(-1deg);
+            color: white;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 3px solid #1a1a1a;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .hero-btn-primary {
+            background: #ff6b9d;
+            color: white;
+            box-shadow: 5px 5px 0px #1a1a1a;
+        }
+
+        .hero-btn-secondary {
+            background: white;
+            color: #1a1a1a;
+            box-shadow: 5px 5px 0px #1a1a1a;
+        }
+
+        .hero-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px #1a1a1a;
+        }
+
+        /* ID卡片 */
+        .id-card {
+            background: white;
+            border: 4px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 8px 8px 0px #1a1a1a;
+            transform: rotate(3deg);
+        }
+
+        .id-card-header {
+            background: #4ecdc4;
+            border: 3px solid #1a1a1a;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+
+        .id-card-header h3 {
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .id-card-content {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 20px;
+        }
+
+        .id-photo {
+            width: 120px;
+            height: 120px;
+            border: 3px solid #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #eee;
+        }
+
+        .id-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .id-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .id-tag {
+            background: #ffeb3b;
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .id-tag.pink {
+            background: #ff6b9d;
+            color: white;
+        }
+
+        .id-tag.green {
+            background: #95e879;
+        }
+
+        .id-number {
+            font-family: monospace;
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .id-sticker {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: #ff6b9d;
+            color: white;
+            border: 3px solid #1a1a1a;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            transform: rotate(10deg);
+        }
+
+        /* 关于我模块 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .about-card {
+            background: white;
+            border: 4px solid #1a1a1a;
+            border-radius: 25px;
+            padding: 35px;
+            position: relative;
+            box-shadow: 8px 8px 0px #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:nth-child(1) { transform: rotate(-2deg); }
+        .about-card:nth-child(2) { transform: rotate(1deg); }
+        .about-card:nth-child(3) { transform: rotate(-1deg); }
+
+        .about-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 12px 12px 0px #1a1a1a;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 5px 15px;
+            border: 3px solid #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .about-card:nth-child(1) h3 { background: #ffeb3b; }
+        .about-card:nth-child(2) h3 { background: #4ecdc4; color: white; }
+        .about-card:nth-child(3) h3 { background: #ff6b9d; color: white; }
+
+        .about-card p {
+            color: #444;
+            line-height: 1.8;
+        }
+
+        /* 技能标签 */
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 2px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 3px 3px 0px #1a1a1a;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px #1a1a1a;
+        }
+
+        /* 实习经历模块 */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #1a1a1a;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: 50px;
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: 50px;
+            left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #ff6b9d;
+            border: 4px solid #1a1a1a;
+            border-radius: 50%;
+            top: 20px;
+            z-index: 10;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: -12px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -12px; }
+
+        .timeline-card {
+            background: white;
+            border: 4px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 8px 8px 0px #1a1a1a;
+            position: relative;
+        }
+
+        .timeline-card h3 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .timeline-card .company {
+            background: #ffeb3b;
+            display: inline-block;
+            padding: 5px 15px;
+            border: 2px solid #1a1a1a;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-card p {
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* 成果数据模块 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 4px solid #1a1a1a;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 8px 8px 0px #1a1a1a;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .stat-card:nth-child(1) { background: #ffeb3b; transform: rotate(-2deg); }
+        .stat-card:nth-child(2) { background: #4ecdc4; transform: rotate(1deg); }
+        .stat-card:nth-child(3) { background: #ff6b9d; color: white; transform: rotate(-1deg); }
+        .stat-card:nth-child(4) { background: #95e879; transform: rotate(2deg); }
+
+        .stat-card:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* 联系我模块 */
+        #contact {
+            padding-bottom: 80px;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-quote {
+            background: white;
+            border: 4px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 40px;
+            box-shadow: 8px 8px 0px #1a1a1a;
+            transform: rotate(-1deg);
+        }
+
+        .contact-quote p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            background: white;
+            border: 3px solid #1a1a1a;
+            border-radius: 15px;
+            padding: 15px 30px;
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 5px 5px 0px #1a1a1a;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-link:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px #1a1a1a;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 60px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* 悬浮功能 */
+        .floating-widgets {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .widget-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ff6b9d;
+            border: 4px solid #1a1a1a;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 0px #1a1a1a;
+            font-weight: 900;
+        }
+
+        .widget-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #1a1a1a;
+        }
+
+        .contact-popup {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            background: white;
+            border: 4px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 25px;
+            min-width: 260px;
+            display: none;
+            box-shadow: 8px 8px 0px #1a1a1a;
+        }
+
+        .contact-popup.show {
+            display: block;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-popup h3 {
+            font-size: 16px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: #ffeb3b;
+            display: inline-block;
+            padding: 5px 15px;
+            border: 2px solid #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 2px dashed #ddd;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item span {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .id-card {
+                transform: rotate(0deg);
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 60px !important;
+                padding-right: 0 !important;
+                left: 0 !important;
+            }
+
+            .timeline-dot {
+                left: 8px !important;
+                right: auto !important;
+            }
+
+            .navbar {
+                padding: 10px 15px;
+                top: 10px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            .download-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 100px 20px;
+            }
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #f5f5f5;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 4px solid #1a1a1a;
+            border-radius: 25px;
+            box-shadow: 12px 12px 0px #1a1a1a;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #ff6b9d, #a855f7);
+            padding: 20px 30px;
+            border-bottom: 4px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .modal-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .close-btn {
+            background: #ffeb3b;
+            border: 3px solid #1a1a1a;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: #ff6b9d;
+            color: white;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section h4 {
+            background: #ffeb3b;
+            display: inline-block;
+            padding: 8px 18px;
+            border: 3px solid #1a1a1a;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            transform: rotate(-1deg);
+        }
+
+        .detail-section p {
+            line-height: 1.8;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .achievement-item {
+            background: white;
+            border: 3px solid #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 5px 5px 0px #1a1a1a;
+        }
+
+        .achievement-item strong {
+            color: #ff6b9d;
+            font-size: 1.05rem;
+        }
+
+        .highlight-num {
+            background: linear-gradient(135deg, #4ecdc4, #95e879);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 900;
+            color: #1a1a1a;
+        }
+
+        /* 联系方式卡片hover效果 */
+        #contact a[href^="tel:"],
+        #contact a[href^="mailto:"],
+        #contact div[onclick^="showWechatQR"] {
+            transition: all 0.2s ease;
+        }
+
+        #contact a[href^="tel:"]:hover,
+        #contact a[href^="mailto:"]:hover,
+        #contact div[onclick^="showWechatQR"]:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 8px 8px 0px #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="#home" class="active">首页</a>
+                <a href="#about">关于我</a>
+                <a href="#internship">实习经历</a>
+                <a href="#achievements">成果数据</a>
+                <a href="#contact">联系我</a>
+            </div>
+            <a href="陈小楠简历-产品.pdf" class="download-btn" download="陈小楠简历-产品.pdf">📄 下载简历</a>
+        </div>
+    </nav>
+
+    <!-- HOME 模块 -->
+    <section id="home">
+        <div class="section-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>陈小楠<br><span class="highlight">AI产品经理</span></h1>
+                    <p style="font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 10px;">武汉大学硕士 | 华中师大本科<span style="background: #ffeb3b; padding: 2px 8px; border-radius: 5px;">专业1/34</span></p>
+                    <p style="background: #4ecdc4; color: white; padding: 15px 20px; border: 3px solid #1a1a1a; border-radius: 15px; margin-bottom: 25px; font-weight: 700;">
+                        ✨ 核心亮点：大厂AI Agent全流程落地·数据驱动
+                    </p>
+                    <div class="hero-cta">
+                        <a href="陈小楠简历-产品.pdf" class="hero-btn hero-btn-primary" download="陈小楠简历-产品.pdf">📄 简历下载</a>
+                        <a href="#internship" class="hero-btn hero-btn-secondary">💼 直达实习</a>
+                    </div>
+                </div>
+                
+                <!-- ID卡片 -->
+                <div class="id-card">
+                    <div class="id-card-header">
+                        <h3>ID CARD</h3>
+                    </div>
+                    <div class="id-card-content">
+                        <div class="id-photo">
+                            <img src="id-card-photo.png" alt="陈小楠" width="120" height="120" />
+                        </div>
+                        <div class="id-info">
+                            <div class="id-tag">陈小楠</div>
+                            <div class="id-tag pink">AI产品经理</div>
+                            <div class="id-tag green">武汉大学硕士</div>
+                            <div class="id-number">XN-2024-001</div>
+                        </div>
+                    </div>
+                    <div class="id-sticker">
+                        AWESOME!<br>⭐
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我模块 -->
+    <section id="about">
+        <div class="section-container">
+            <h2 class="section-title"><span>关于我</span></h2>
+            <div class="about-grid" style="grid-template-columns: 1fr; margin-bottom: 30px;">
+                <div class="about-card">
+                    <h3>🎯 个人定位</h3>
+                    <p style="font-weight: 700; margin-bottom: 15px; font-size: 1.1rem;">AI产品经理(Agent/大模型)｜专业TOP1</p>
+                    <div style="background: #ffeb3b; padding: 12px 18px; border: 2px solid #1a1a1a; border-radius: 12px; margin-bottom: 15px;">
+                        <p style="font-weight: 700;">🎓 教育背景：</p>
+                        <p>华中师大大数据本科 | 武大图书情报硕士</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span class="sticker sticker-pink">🏆 国家奖学金</span>
+                        <span class="sticker sticker-yellow">⭐ 校三好学生</span>
+                        <span class="sticker sticker-blue">💪 逸华励志奖学金</span>
+                        <span class="sticker sticker-green">🎖️ 国家励志奖学金</span>
+                        <span class="sticker sticker-purple">🌟 校先进个人</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>💻 核心技能栈</h3>
+                    <div style="margin-bottom: 20px;">
+                        <p style="font-weight: 700; color: #ff6b9d; margin-bottom: 10px;">▶ 产品能力：</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-tag">AI产品全流程</span>
+                            <span class="skill-tag">评测体系</span>
+                            <span class="skill-tag">PLG增长</span>
+                            <span class="skill-tag">Prompt工程</span>
+                            <span class="skill-tag">主流AI大模型使用</span>
+                            <span class="skill-tag">前沿AI趋势了解</span>
+                            <span class="skill-tag">Agent/Workflow搭建</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <p style="font-weight: 700; color: #4ecdc4; margin-bottom: 10px;">▶ 技术能力：</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">机器学习</span>
+                            <span class="skill-tag">数据挖掘</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <p style="font-weight: 700; color: #95e879; margin-bottom: 10px;">▶ 研究能力：</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-tag">多模态分析</span>
+                            <span class="skill-tag">问卷</span>
+                            <span class="skill-tag">论文</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-weight: 700; color: #a855f7; margin-bottom: 10px;">▶ 工具能力：</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-tag">Axure</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Jira</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <h3>🚀 项目经历</h3>
+                    <div style="background: #ff6b9d; color: white; padding: 15px; border: 3px solid #1a1a1a; border-radius: 15px; margin-bottom: 20px;">
+                        <p style="font-weight: 900; font-size: 1.2rem;">📚 国家社会科学基金项目</p>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <p style="font-weight: 700; margin-bottom: 8px;">- 项目名称：</p>
+                        <p style="background: #ffeb3b; padding: 10px; border: 2px solid #1a1a1a; border-radius: 8px; line-height: 1.6;">数智时代基于多模态数据的儿童数字幸福感综合测量及影响因素研究</p>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <p style="font-weight: 700; margin-bottom: 8px;">- 个人贡献：</p>
+                        <p>问卷设计 / 数据处理 / 数据分析 / 论文撰写</p>
+                    </div>
+                    <div>
+                        <p style="font-weight: 700; margin-bottom: 8px;">- 成果：</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <span class="sticker sticker-purple">SSCI 投稿中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实习经历模块 -->
+    <section id="internship">
+        <div class="section-container">
+            <h2 class="section-title"><span>实习经历</span></h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">字节跳动 | AI产品经理</h3>
+                        <div class="company">🏢 字节跳动 - 2025.12 ~ 2026.4</div>
+                        <div style="margin-top: 15px;">
+                            <div style="background: #ffeb3b; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 12px;">
+                                <p style="font-weight: 700;">▪ 构建Agent评测体系，知识问答错误率 <span style="color: #ff6b9d;">9.12%→3.75%</span></p>
+                            </div>
+                            <div style="background: #4ecdc4; color: white; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 12px;">
+                                <p style="font-weight: 700;">▪ 搭建专家纠偏Workflow，优质回复率 <span style="color: #ffeb3b;">48%→55%</span></p>
+                            </div>
+                            <div style="background: #ff6b9d; color: white; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 15px;">
+                                <p style="font-weight: 700;">▪ 升级sug推荐服务，top5准确率 <span style="color: #ffeb3b;">42%→85%</span>，采纳率<span style="color: #ffeb3b;">1.09%→2.44%</span></p>
+                            </div>
+                            <button class="hero-btn hero-btn-primary" onclick="openDetail('bytedance')" style="padding: 10px 25px; font-size: 0.9rem;">📖 点击详情</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">昆仑万维 | AI产品经理</h3>
+                        <div class="company">🏢 昆仑万维 - 2025.8 ~ 2025.12</div>
+                        <div style="margin-top: 15px;">
+                            <div style="background: #ffeb3b; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 12px;">
+                                <p style="font-weight: 700;">▪ 构建产品评估体系，清洗万条用户query</p>
+                            </div>
+                            <div style="background: #4ecdc4; color: white; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 12px;">
+                                <p style="font-weight: 700;">▪ VoiceNote Agent全流程设计与落地</p>
+                            </div>
+                            <div style="background: #a855f7; color: white; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 15px;">
+                                <p style="font-weight: 700;">▪ PLG增长模块PRD撰写 + 数据埋点分析</p>
+                            </div>
+                            <button class="hero-btn hero-btn-primary" onclick="openDetail('kunlun')" style="padding: 10px 25px; font-size: 0.9rem;">📖 点击详情</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">亿趣 | AI产品经理</h3>
+                        <div class="company">🏢 亿趣 - 2025.3 ~ 2025.8</div>
+                        <div style="margin-top: 15px;">
+                            <div style="background: #ffeb3b; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 12px;">
+                                <p style="font-weight: 700;">▪ AI占卜APP 0-1全流程设计</p>
+                            </div>
+                            <div style="background: #95e879; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 12px;">
+                                <p style="font-weight: 700;">▪ 竞品调研 + PRD + 原型设计</p>
+                            </div>
+                            <div style="background: #ff6b9d; color: white; padding: 10px 15px; border: 2px solid #1a1a1a; border-radius: 10px; margin-bottom: 15px;">
+                                <p style="font-weight: 700;">▪ Prompt工程与A/B测试优化</p>
+                            </div>
+                            <button class="hero-btn hero-btn-primary" onclick="openDetail('yiqu')" style="padding: 10px 25px; font-size: 0.9rem;">📖 点击详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详情模态框 -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">实习详情</h2>
+                <button class="close-btn" onclick="closeDetail()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- 微信二维码模态框 -->
+    <div id="wechatModal" class="modal">
+        <div class="modal-content" style="max-width: 450px; text-align: center;">
+            <div class="modal-header">
+                <h2>💬 微信扫码添加</h2>
+                <button class="close-btn" onclick="closeWechatQR()">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: white; padding: 30px; border-radius: 15px; border: 3px solid #1a1a1a;">
+                    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px; text-align: left;">
+                        <div style="width: 100px; height: 100px; border-radius: 15px; background: linear-gradient(135deg, #4ecdc4, #95e879); display: flex; align-items: center; justify-content: center; font-size: 3rem;">👩‍💻</div>
+                        <div>
+                            <p style="font-size: 1.5rem; font-weight: 900; margin-bottom: 5px;">爱喝橙汁的土豆大王</p>
+                            <p style="font-size: 1.1rem; color: #666;">芬兰</p>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj7lsI/lrabjgII8L3RleHQ+PC9zdmc+" alt="微信二维码" style="width: 100%; max-width: 280px; border: 3px solid #1a1a1a; border-radius: 10px;" />
+                    </div>
+                    <p style="font-size: 1.1rem; color: #666; font-weight: 700;">扫一扫上面的二维码图案，加我为朋友。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成果数据模块 -->
+    <section id="achievements">
+        <div class="section-container">
+            <h2 class="section-title"><span>成果数据</span></h2>
+            
+            <!-- 数据卡片网格 -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <!-- 准确率/回复率提升 -->
+                <div class="timeline-card" style="margin: 0; transform: rotate(-1deg);">
+                    <div style="background: linear-gradient(135deg, #4ecdc4, #95e879); color: white; padding: 15px 20px; border-bottom: 4px solid #1a1a1a; border-radius: 20px 20px 0 0; margin: -30px -30px 20px -30px;">
+                        <h3 style="font-size: 1.3rem; font-weight: 900;">📈 准确率/回复率提升</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="background: #ffeb3b; padding: 15px; border: 3px solid #1a1a1a; border-radius: 12px;">
+                            <p style="font-weight: 700; margin-bottom: 5px;">▶ AD推荐top5准确率</p>
+                            <p style="font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, #ff6b9d, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">42% → 85%</p>
+                            <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">【字节跳动】</p>
+                        </div>
+                        <div style="background: #95e879; padding: 15px; border: 3px solid #1a1a1a; border-radius: 12px;">
+                            <p style="font-weight: 700; margin-bottom: 5px;">▶ Agent优质回复率</p>
+                            <p style="font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, #ff6b9d, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">48% → 55%</p>
+                            <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">【字节跳动】</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 错误率/转化率优化 -->
+                <div class="timeline-card" style="margin: 0; transform: rotate(1deg);">
+                    <div style="background: linear-gradient(135deg, #ff6b9d, #a855f7); color: white; padding: 15px 20px; border-bottom: 4px solid #1a1a1a; border-radius: 20px 20px 0 0; margin: -30px -30px 20px -30px;">
+                        <h3 style="font-size: 1.3rem; font-weight: 900;">📉 错误率/转化率优化</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="background: #4ecdc4; color: white; padding: 15px; border: 3px solid #1a1a1a; border-radius: 12px;">
+                            <p style="font-weight: 700; margin-bottom: 5px;">▶ 知识问答错误率</p>
+                            <p style="font-size: 1.8rem; font-weight: 900;">9.12% → 3.75%</p>
+                            <p style="font-size: 0.85rem; opacity: 0.9; margin-top: 5px;">【字节跳动】</p>
+                        </div>
+                        <div style="background: #ffeb3b; padding: 15px; border: 3px solid #1a1a1a; border-radius: 12px;">
+                            <p style="font-weight: 700; margin-bottom: 5px;">▶ sug推荐采纳率</p>
+                            <p style="font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, #4ecdc4, #95e879); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">1.09% → 2.44%</p>
+                            <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">【字节跳动】</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学术成果 -->
+                <div class="timeline-card" style="margin: 0; transform: rotate(-0.5deg);">
+                    <div style="background: linear-gradient(135deg, #a855f7, #6366f1); color: white; padding: 15px 20px; border-bottom: 4px solid #1a1a1a; border-radius: 20px 20px 0 0; margin: -30px -30px 20px -30px;">
+                        <h3 style="font-size: 1.3rem; font-weight: 900;">📚 学术成果</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="background: white; padding: 15px; border: 3px solid #1a1a1a; border-radius: 12px; box-shadow: 4px 4px 0px #1a1a1a;">
+                            <p style="font-weight: 700; font-size: 1.1rem;">🎓 国家社会科学基金项目参与</p>
+                        </div>
+                        <div style="background: white; padding: 15px; border: 3px solid #1a1a1a; border-radius: 12px; box-shadow: 4px 4px 0px #1a1a1a;">
+                            <p style="font-weight: 700; font-size: 1.1rem;">📝 论文投稿SSCI/SCI Q1区期刊</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品落地成果 -->
+            <div class="timeline-card" style="transform: rotate(0.5deg);">
+                <div style="background: linear-gradient(135deg, #ffeb3b, #ff6b9d); padding: 15px 25px; border-bottom: 4px solid #1a1a1a; border-radius: 20px 20px 0 0; margin: -30px -30px 25px -30px;">
+                    <h3 style="font-size: 1.4rem; font-weight: 900; color: #1a1a1a;">🚀 产品落地成果</h3>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div style="background: white; padding: 20px; border: 3px solid #1a1a1a; border-radius: 15px; box-shadow: 5px 5px 0px #1a1a1a;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <span style="font-size: 2rem;">🏢</span>
+                            <span style="font-weight: 900; font-size: 1.2rem;">字节跳动</span>
+                        </div>
+                        <p style="font-weight: 700;">沉淀Agent通用评测SOP，支撑多业务线复用</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border: 3px solid #1a1a1a; border-radius: 15px; box-shadow: 5px 5px 0px #1a1a1a;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <span style="font-size: 2rem;">🌐</span>
+                            <span style="font-weight: 900; font-size: 1.2rem;">昆仑万维</span>
+                        </div>
+                        <p style="font-weight: 700;">完成PLG增长模块&VoiceNote Agent落地</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border: 3px solid #1a1a1a; border-radius: 15px; box-shadow: 5px 5px 0px #1a1a1a;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <span style="font-size: 2rem;">🎯</span>
+                            <span style="font-weight: 900; font-size: 1.2rem;">亿趣</span>
+                        </div>
+                        <p style="font-weight: 700;">主导AI占卜应用0-1全流程，输出20+页竞品报告</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我模块 -->
+    <section id="contact">
+        <div class="section-container">
+            <h2 class="section-title"><span>联系我</span></h2>
+            
+            <!-- 联系方式 -->
+            <div class="timeline-card" style="margin-bottom: 30px; transform: rotate(-0.5deg);">
+                <div style="background: linear-gradient(135deg, #4ecdc4, #95e879); color: white; padding: 15px 25px; border-bottom: 4px solid #1a1a1a; border-radius: 20px 20px 0 0; margin: -30px -30px 25px -30px;">
+                    <h3 style="font-size: 1.4rem; font-weight: 900;">📞 联系方式 - 可点击直连</h3>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <a href="tel:15527841377" style="background: white; padding: 20px; border: 3px solid #1a1a1a; border-radius: 15px; box-shadow: 5px 5px 0px #1a1a1a; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 15px; transition: all 0.2s ease;">
+                        <span style="font-size: 2.5rem;">📱</span>
+                        <div>
+                            <p style="font-weight: 900; font-size: 1.1rem; margin-bottom: 5px;">电话</p>
+                            <p style="font-size: 1.2rem; color: #ff6b9d; font-weight: 700;">155-2784-1377</p>
+                        </div>
+                    </a>
+                    <a href="mailto:15527841377@163.com" style="background: white; padding: 20px; border: 3px solid #1a1a1a; border-radius: 15px; box-shadow: 5px 5px 0px #1a1a1a; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 15px; transition: all 0.2s ease;">
+                        <span style="font-size: 2.5rem;">📧</span>
+                        <div>
+                            <p style="font-weight: 900; font-size: 1.1rem; margin-bottom: 5px;">邮箱</p>
+                            <p style="font-size: 1rem; color: #a855f7; font-weight: 700;">15527841377@163.com</p>
+                        </div>
+                    </a>
+                    <div onclick="showWechatQR()" style="background: white; padding: 20px; border: 3px solid #1a1a1a; border-radius: 15px; box-shadow: 5px 5px 0px #1a1a1a; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: all 0.2s ease;">
+                        <span style="font-size: 2.5rem;">💬</span>
+                        <div>
+                            <p style="font-weight: 900; font-size: 1.1rem; margin-bottom: 5px;">微信</p>
+                            <p style="font-size: 1rem; color: #4ecdc4; font-weight: 700;">点击扫码</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 简历下载 -->
+            <div class="timeline-card" style="margin-bottom: 30px; transform: rotate(0.5deg);">
+                <div style="background: linear-gradient(135deg, #ff6b9d, #a855f7); color: white; padding: 15px 25px; border-bottom: 4px solid #1a1a1a; border-radius: 20px 20px 0 0; margin: -30px -30px 25px -30px;">
+                    <h3 style="font-size: 1.4rem; font-weight: 900;">📄 简历二次下载</h3>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                    <a href="陈小楠简历-产品.pdf" class="hero-btn hero-btn-primary" style="flex: 1; min-width: 200px;" download="陈小楠简历-产品.pdf">📄 简历下载(PDF原版)</a>
+                    <a href="#" class="hero-btn hero-btn-secondary" style="flex: 1; min-width: 200px;">🖥️ 简历下载(网页精简版)</a>
+                </div>
+            </div>
+
+            <!-- 版权信息 -->
+            <div style="text-align: center; padding: 30px;">
+                <p style="font-weight: 700; font-size: 1rem; color: #666;">©2025 陈小楠 个人网站 All Rights Reserved</p>
+                <p style="font-size: 0.9rem; color: #999; margin-top: 5px;">所有内容均为真实工作成果</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 悬浮功能 -->
+    <div class="floating-widgets">
+        <div class="contact-popup" id="contactPopup">
+            <h3>联系方式</h3>
+            <div class="contact-item">
+                <span>📞</span>
+                <span>155-2784-1377</span>
+            </div>
+            <div class="contact-item">
+                <span>📧</span>
+                <span>15527841377@163.com</span>
+            </div>
+            <div class="contact-item">
+                <span>💬</span>
+                <span>微信: 扫码添加</span>
+            </div>
+        </div>
+        <button class="widget-btn" id="contactBtn">📞</button>
+        <button class="widget-btn" id="backToTop">↑</button>
+    </div>
+
+    <script>
+        // 返回顶部
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 联系方式浮窗
+        const contactBtn = document.getElementById('contactBtn');
+        const contactPopup = document.getElementById('contactPopup');
+        
+        contactBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            contactPopup.classList.toggle('show');
+        });
+
+        // 点击外部关闭浮窗
+        document.addEventListener('click', (e) => {
+            if (!contactBtn.contains(e.target) && !contactPopup.contains(e.target)) {
+                contactPopup.classList.remove('show');
+            }
+        });
+
+        // 导航栏高亮
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 300) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 详情数据
+        const detailData = {
+            bytedance: {
+                title: '北京字节跳动科技有限公司 | AI产品经理（巨量AD智投星）',
+                content: `
+                    <div class="detail-section">
+                        <h4>团队定位</h4>
+                        <p>巨量引擎核心团队，打造一站式AI营销助手，将智投星从问答工具升级为具备自主规划能力的Agent，提供投放诊断/智能盯盘/素材修复/数据报告全链路智能化服务，助力广告主投放效果提升</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>个人角色</h4>
+                        <p>核心参与AD智投星Agent全版本迭代，负责评测体系搭建、专家纠偏链路建设、sug智能推荐服务升级</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>核心工作成果</h4>
+                        <div class="achievement-item">
+                            <strong>🔹 构建Agent评测体系</strong>
+                            <p>核心参与V3.0评测体系迭代，搭建E2E/Reactor/Responser全链路评测体系，明确评测指标/抽检规则/维度，跟进标注&badcase分析；参与知识问答能力优化，制定知识清洗/改写/补充策略，完成问答工具下钻优化，<span class="highlight-num">知识问答错误率从9.12%降低至3.75%</span></p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 搭建专家纠偏评测Workflow</strong>
+                            <p>独立设计Agent自我反思迭代机制并落地，完成PRD撰写、PE调优、纠偏评测器测试，实现专家经验与Agent执行策略沉淀，优化反思复盘能力，<span class="highlight-num">优质回复率从48%上升至55%</span></p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 升级sug智能推荐服务</strong>
+                            <p>参与AD输入联想sug推荐MVP搭建，清洗/建设推荐候选query库，明确触发/过滤策略，基于「候选库清洗+emb召回+精排」优化模型，<span class="highlight-num">AD推荐top5准确率从42%提升至85%</span>，带动对话合理度正向提升，<span class="highlight-num">推荐采纳率从1.09%提升至2.44%</span></p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 沉淀Agent评测SOP</strong>
+                            <p>梳理全类型评测流程，设计从评测目标/评测集构建/评测标准，到评测器搭建/结果分析的端到端流程，输出主/子Agent通用评测流程，支撑多业务线快速复用评测方案</p>
+                        </div>
+                    </div>
+                `
+            },
+            kunlun: {
+                title: '昆仑万维 | AI产品经理（Skywork）',
+                content: `
+                    <div class="detail-section">
+                        <h4>团队定位</h4>
+                        <p>打造一站式AI办公超级智能体，聚焦移动端原生体验，构建覆盖doc/slides/音视频的全场景AI工作空间，以智能体替代零散工具，实现复杂办公任务一键完成，提供轻量化AI生产力服务</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>个人角色</h4>
+                        <p>深度参与Skywork APP 5.0全流程迭代，从需求撰写/数据埋点/功能测试，到上线效果分析全链路参与</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>核心工作成果</h4>
+                        <div class="achievement-item">
+                            <strong>🔹 构建产品评估体系</strong>
+                            <p>清洗分析近万条用户query数据，搭建首轮/多轮对话多维度评估集，精准评估Agent分发准确率与生成质量，为产品迭代提供数据支撑</p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 VoiceNote Agent全链路开发</strong>
+                            <p>调研国内外语音实时转录软件功能设计&用户体验HighLight，输出竞品调研报告；梳理Agent全工作流程，协助完成PRD撰写，对齐开发目标与用户体验，全程跟进开发、测试与上线</p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 主导PLG增长模块设计</strong>
+                            <p>独立撰写PLG增长核心PRD，明确首次创作/保存内容/分享项目等关键行为的任务路径，设计积分激励规则，参与需求评审与功能验收，确保增长策略精准落地</p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 数据埋点与上线分析</strong>
+                            <p>为量化新功能体验与核心转化漏斗，独立设计核心页面功能点埋点需求，标注埋点指标；持续监测上线用户数据，分析转化链路，精准定位新用户转化瓶颈并输出优化建议</p>
+                        </div>
+                    </div>
+                `
+            },
+            yiqu: {
+                title: '亿趣 | AI产品经理',
+                content: `
+                    <div class="detail-section">
+                        <h4>个人角色</h4>
+                        <p>主导AI占卜应用从0到1全流程开发，独立负责竞品调研、需求分析/设计、Prompt工程全环节</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>核心工作成果</h4>
+                        <div class="achievement-item">
+                            <strong>🔹 全维度竞品调研</strong>
+                            <p>深度分析全球十余款头部占卜/星座类APP（Nebula/CHANI/测测等），从功能设计/盈利模式/用户体验HighLight多维度拆解，输出超20页系统性竞品调研报告，为产品定位提供核心依据</p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 产品定位与MVP设计</strong>
+                            <p>基于竞品调研+用户研究，独立完成产品核心定位，界定MVP范围，打造「传统占卜+AI解读」核心差异点；规划核心功能矩阵，独立撰写PRD，绘制产品原型与功能流程图，加速产品落地</p>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>🔹 Prompt工程与模型优化</strong>
+                            <p>独立编写并迭代AI命盘解读专属Prompt，通过持续A/B测试优化提示词策略，保障AI输出内容的质量、稳定性与贴合度，提升用户体验</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // 打开详情
+        function openDetail(type) {
+            const modal = document.getElementById('detailModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            
+            title.textContent = detailData[type].title;
+            body.innerHTML = detailData[type].content;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭详情
+        function closeDetail() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDetail();
+            }
+        });
+
+        // ESC键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeDetail();
+                closeWechatQR();
+            }
+        });
+
+        // 显示微信二维码
+        function showWechatQR() {
+            const modal = document.getElementById('wechatModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭微信二维码
+        function closeWechatQR() {
+            const modal = document.getElementById('wechatModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击微信二维码模态框外部关闭
+        document.getElementById('wechatModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeWechatQR();
+            }
+        });
+    </script>
+</body>
+</html>
